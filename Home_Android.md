@@ -3,7 +3,7 @@
 <a name="Environment"></a>
 ## 1. Player Preparation
 
-<a name="Environment-API_KEY"></a>
+<a name="Environment-Lib"></a>
 ## 1.1 - get fnplayerlib.jar
 Please put fnplayerlib.jar to the /libs
 
@@ -221,7 +221,7 @@ public boolean getCurrentFrame(Bitmap snapshot);
 ## 3. Video state monitor - OnFN360PlayerListener
 
 <a name="OnFN360PlayerListener-onPlaying"></a>
-## 3.1 - onNotification
+## 3.1 - onPlaying
 Video player is in playing state
 
 ``` java
@@ -335,51 +335,36 @@ public void onError() {
 }
 ```
 
-<a name="FNDataTransferStatus"></a>
-## 4. Transfer status - FNDataTransferStatus
-Status of file and thumbnails transferring
+<a name="VRsettings"></a>
+## 4. VR settings 
+Change the VR display mode, interactive mode and projection mode.
+
+<a name="VRsettings-switchDisplayMode"></a>
+## 4.1 - switchDisplayMode
+Switch VR Display Mode
 
 ``` java
-public enum FNDataTransferStatus {
-    DOWNLOADING,
-    DOWNLOADED,
-    DOWNLOAD_STOP,
-    DOWNLOAD_CANNOT_STOP,
-    DOWNLOAD_FILE_CREATE_FAIL,
-    DOWNLOAD_SOURCE_NOT_FOUND,
-    DOWNLOAD_NOT_SUPPORT,
-    DOWNLOAD_FAIL,
-    UPLOADING,
-    UPLOADED,
-    UPLOAD_STOP,
-    UPLOAD_CANNOT_STOP,
-    UPLOAD_SOURCE_NOT_FOUND,
-    UPLOAD_NOT_SUPPORT,
-    UPLOAD_FAIL
+public void switchDisplayMode(Activity activity, int mode)
 }
 ```
 
-|    FNDataTransferStatus   |                            Description                            |
+|    mode|                            Description                            |
 | ------------------------- | ----------------------------------------------------------------- |
-| DOWNLOADING               | Downloading                                                       |
-| DOWNLOADED                | Downloading is complete                                           |
-| DOWNLOAD_STOP             | Downloading is stopped [(Note4.1)](#FNDataTransferStatus-Note4.1) |
-| DOWNLOAD_CANNOT_STOP      | Stop downloading is not support                                   |
-| DOWNLOAD_FILE_CREATE_FAIL | Local file creation is failed                                     |
-| DOWNLOAD_SOURCE_NOT_FOUND | Remote source is lost                                             |
-| DOWNLOAD_NOT_SUPPORT      | Downloading is not support                                        |
-| DOWNLOAD_FAIL             | Downloading fail by other reasons                                 |
-| UPLOADING                 | Uploading                                                         |
-| UPLOADED                  | Uploading is complete                                             |
-| UPLOAD_STOP               | Uploading is stopped [(Note4.1)](#FNDataTransferStatus-Note4.1)   |
-| UPLOAD_CANNOT_STOP        | Stop uploading is not support                                     |
-| UPLOAD_SOURCE_NOT_FOUND   | Local file is lost                                                |
-| UPLOAD_NOT_SUPPORT        | Uploading is not support                                          |
-| UPLOAD_FAIL               | Uploading fail by other reasons                                   |
+| DISPLAY_MODE_NORMAL       | Normal display mode, there is only one screen                     |                        
+| DISPLAY_MODE_GLASS        | There are two screen, it is used for VR glasses                   |
+| DISPLAY_MODE_SEGMENTATION | There are 4 screen                                                |
 
-<a name="FNDataTransferStatus-Note4.1"></a>
-**Note4.1:** &ensp;Only task in the transmission was stopped will be notified, tasks that has not been transmitted in the transmission list will be clear.
-<a name="FNRemoteDiscovery"></a>
+**Example:**
+
+``` java
+@Override
+  if (mVrView != null) {
+    if (mVrView .getVRLibrary() != null) {
+        mVrView .getVRLibrary().switchDisplayMode(activity, MDVRLibrary.DISPLAY_MODE_NORMAL);
+    }
+  }
+```
+
 ## 5. Looking for equipment - FNRemoteDiscovery
 FNRemoteDiscovery could scan all devices. They have to be connected successfully by [FNRemoteCamera](#FNRemoteCamera) to make sure they are cameras. Default is scanned by wifi connection.
 
