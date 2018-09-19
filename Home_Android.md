@@ -11,7 +11,22 @@ Please put fnplayerlib.jar to the /libs
 ![](https://github.com/fusion-next/Document_FNPlayer/blob/master/WeChat%E6%88%AA%E5%9C%96_20180919125854.png)
 
 ## 1.2 - FNVRVodeoView Initialization
-Please new FNVRVodeoView
+Please new FNVRVodeoView without url
+
+``` java
+public FNVRVideoView(Context context, int rtspMode)
+```
+
+**Example:**
+
+``` java
+FNVRVideoView vrView = new FNVRVideoView(context, 
+rtspTransport != null 
+&& rtspTransport.equals("tcp") ? 
+FNVRVideoView.RTSP_MODE_TCP : FNVRVideoView.RTSP_MODE_UDP);
+```
+
+Please new FNVRVodeoView with url
 
 ``` java
 public FNVRVideoView(Context context, int rtspMode, String rtmpUrl)
@@ -20,7 +35,11 @@ public FNVRVideoView(Context context, int rtspMode, String rtmpUrl)
 **Example:**
 
 ``` java
-FNVRVideoView vrView = new FNVRVideoView(context, rtspTransport != null && rtspTransport.equals("tcp") ? FNVRVideoView.RTSP_MODE_TCP : FNVRVideoView.RTSP_MODE_UDP, rtmpLink);
+FNVRVideoView vrView = new FNVRVideoView(context, 
+rtspTransport != null 
+&& rtspTransport.equals("tcp") ? 
+FNVRVideoView.RTSP_MODE_TCP : FNVRVideoView.RTSP_MODE_UDP, 
+rtmpLink);
 ```
 
 <a name="FNRemoteCamera"></a>
