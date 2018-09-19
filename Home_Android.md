@@ -344,11 +344,10 @@ Change the VR display mode, interactive mode and projection mode.
 Switch VR Display Mode
 
 ``` java
-public void switchDisplayMode(Activity activity, int mode)
-}
+public void switchDisplayMode(Activity activity, int mode);
 ```
 
-|    mode|                            Description                            |
+|    mode|                            Description                                               |
 | ------------------------- | ----------------------------------------------------------------- |
 | DISPLAY_MODE_NORMAL       | Normal display mode, there is only one screen                     |                        
 | DISPLAY_MODE_GLASS        | There are two screen, it is used for VR glasses                   |
@@ -369,8 +368,7 @@ public void switchDisplayMode(Activity activity, int mode)
 Switch VR projection Mode
 
 ``` java
-public void switchProjectionMode(Activity activity, int mode)
-}
+public void switchProjectionMode(Activity activity, int mode);
 ```
 
 |    mode|                            Description                            |
