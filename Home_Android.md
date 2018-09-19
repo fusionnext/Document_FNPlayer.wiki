@@ -118,7 +118,7 @@ OnFN360PlayerListener mFN360PlayerListener = new OnFN360PlayerListener() {
 mVrView.setOnFN360PlayerListener(mFN360PlayerListener );
 ```
 
-<a name="FNVRVideoView -play(String path)"></a>
+<a name="FNVRVideoView -playWithPath"></a>
 ## 2.3 - play(String path)
 Play the specific video 
 ``` java
