@@ -62,36 +62,20 @@ public void enableHardwareDecoding(boolean enable)
                 vrView.setHardwareDecoding(true);
  }
 ```
-<a name="FNRemoteCamera"></a>
-## 2. Camera Control - FNRemoteCamera
-FNRemoteCamera handle the control of camera connection, disconnection, settings and etc. One FNRemoteCamera object could control a camera separately
-<a name="FNRemoteCamera-GeneralConstants"></a>
-### General parameters
+<a name="FNVRVideoView "></a>
+## 2. Player Control - FNVRVideoView
+FNVRVideoView handle the lifecycle of video view, play, pause, stop, destroy and etc. One FNVRVideoView object could control a player separately
+<a name="FNVRVideoView-GeneralConstants"></a>
+### Video state parameters
 
 ``` java
-public static final int DEFAULT_TIMEOUT = -1;
-```
-
-### Constraint
-- Don't call return API in main thread
-
-**Please don't**
-
-``` java
-// Main thread
-HashMap<String, Object> response = mRemoteCamera.startRecord();
-```
-
-**Instead of**
-
-``` java
-new Thread(new Runnable() {
-    @Override
-    public void run() {
-        // none main thread
-        HashMap<String, Object> response = mRemoteCamera.startRecord();
-    }
-}).start();
+    public static final int STATE_ERROR = -1;
+    public static final int STATE_IDLE = 0;
+    public static final int STATE_PREPARING = 1;
+    public static final int STATE_PREPARED = 2;
+    public static final int STATE_PLAYING = 3;
+    public static final int STATE_PAUSED = 4;
+    public static final int STATE_PLAYBACK_COMPLETED = 5;
 ```
 
 <a name="FNRemoteCamera-setCustomTimeout"></a>
