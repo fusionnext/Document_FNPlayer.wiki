@@ -130,6 +130,7 @@ public void play(String path);
 ## 2.4 - play
 Play the video
 ``` java
+// Could call in any thread 
 public void play();
 ```
 <a name="FNVRVideoView -pause"></a>
@@ -137,7 +138,7 @@ public void play();
 Pause the video
 
 ``` java
-// None main thread
+// Could call in any thread 
 public void pause();
 ```
 
@@ -145,7 +146,7 @@ public void pause();
 ## 2.6 - stop
 Stop the video playing
 ``` java
-// None main thread
+// Could call in any thread 
 public void stop();
 ```
 
@@ -154,7 +155,7 @@ public void stop();
 Seek video to specific position
 
 ``` java
-// None main thread
+// Could call in any thread 
 public void seekTo(long milliSecond);
 ```
 
@@ -166,87 +167,54 @@ public void seekTo(long milliSecond);
         }
 ```
 
-<a name="FNRemoteCamera-getLivePaths"></a>
-## 2.8 - getLivePaths
-Get all paths of LiveStreaming streaming, there may be multiple streams
-### Attention
-- Streaming path may be different by the change of TYPE_MODE, TPYE_VIDEO_RESOLUTION and other settings parameters, it is recommended to obtain the latest stream path before playing the live video.
+<a name="FNVRVideoView -destroy"></a>
+## 2.8 - destroy
+Destroy the video view 
+
 ``` java
-// None main thread
-public HashMap<String, Object> getLivePaths();
-public HashMap<String, Object> getLivePaths(int timeout);
+// Could call in any thread 
+public void destroy()
 ```
-
-|  Param  |                                    Description                                    |       Unit      |
-| ------- | --------------------------------------------------------------------------------- | --------------- |
-| timeout | set timeout value, default is [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | millisecond(ms) |
-
-**Return (HashMap<String, Object\>)**
-
-|                Key (String)               | Value Type |                          Description                          |
-| ----------------------------------------- | ---------- | ------------------------------------------------------------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode)                           |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | ArrayList  | [Streaming info list](#FNRemoteCamera-getLivePaths-LivePaths) |
-
-<a name="FNRemoteCamera-getLivePaths-LivePaths"></a>
-**Streaming info list (ArrayList<HashMap<String, String\>\>)**
-
-|                Key (String)                | Value Type |      Description      |
-| ------------------------------------------ | ---------- | --------------------- |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)   | String     | streaming path        |
-| [KEY_DESCRIPTION](#FNConstants-GeneralKey) | String     | streaming description |
 
 **Example:**
 
 ``` java
-// None main thread
-HashMap<String, Object> response = mRemoteCamera.getLivePaths();
-response:
-{
-    "errorCode": 0,
-    "param": 
-        [
-            {
-                "param": "rtsp://192.168.42.1/live",
-                "description": "main"
-            },
-            {
-                "param": "rtsp://192.168.42.1/live2",
-                "description": "back"
+    @Override
+    public void destroy() {
+        FNLog.i(TAG, "destroy()");
+        if (mVrView != null) {
+            mVrView .destroy();
+        }
+    }
+```
+
+<a name="FNVRVideoView -getCurrentFrame"></a>
+## 2.9 - getCurrentFrame
+Get the current video frame
+
+``` java
+public boolean getCurrentFrame(Bitmap snapshot);
+```
+
+**Example:**
+
+``` java
+ if (mVrView != null) {
+            byte[] data = null;
+            int w = mVrView.getVideoWidth(), h = mVrView.getVideoHeight();
+            if (w > 0 && h > 0) {
+                Bitmap.Config conf = Bitmap.Config.ARGB_8888; // see other conf types
+                Bitmap snapshot = Bitmap.createBitmap(w, h, conf); // this creates a MUTABLE bitmap
+                boolean success = mVrView.getCurrentFrame(snapshot);
+
+                if (success) {
+                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                    snapshot.compress(Bitmap.CompressFormat.JPEG, 100, baos);
+                    data = baos.toByteArray();
+                }
             }
-        ]
-}
-```
-
-<a name="FNRemoteCamera-startRecord"></a>
-## 2.9 - startRecord
-Start to record
-
-``` java
-// None main thread
-public HashMap<String, Object> startRecord();
-public HashMap<String, Object> startRecord(int timeout);
-```
-
-|  Param  |                                    Description                                    |       Unit      |
-| ------- | --------------------------------------------------------------------------------- | --------------- |
-| timeout | set timeout value, default is [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | millisecond(ms) |
-
-**Return (HashMap<String, Object\>)**
-
-|                Key (String)               | Value Type |             Description             |
-| ----------------------------------------- | ---------- | ----------------------------------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
-
-**Example:**
-
-``` java
-// None main thread
-HashMap<String, Object> response = mRemoteCamera.startRecord();
-response:
-{
-    "errorCode": 0
-}
+            return data != null ? data : new byte[0];
+        }
 ```
 
 <a name="FNRemoteCamera-stopRecord"></a>
