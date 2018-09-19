@@ -373,25 +373,25 @@ public void switchProjectionMode(Activity activity, int mode);
 
 |    mode|                            Description                            |
 | ------------------------- | ----------------------------------------------------------------- |
-| PROJECTION_MODE_SPHERE_BOTTOM| Normal display mode, there is only one screen                     |                        
-| PROJECTION_MODE_SPHERE_FRONT| There are two screen, it is used for VR glasses                   |
-| PROJECTION_MODE_SPHERE_UPPER| There are 4 screen                                                |
-| PROJECTION_MODE_SPHERE_FULL_BOTTOM| Normal display mode, there is only one screen                     |                        
-| PROJECTION_MODE_SPHERE_FULL_FRONT| There are two screen, it is used for VR glasses                   |
-| PROJECTION_MODE_SPHERE_FULL_UPPER| There are 4 screen                                                |
-| PROJECTION_MODE_SPHERE_BALL_BOTTOM| Normal display mode, there is only one screen                     |                        
-| PROJECTION_MODE_SPHERE_BALL_FRONT| There are two screen, it is used for VR glasses                   |
-| PROJECTION_MODE_SPHERE_BALL_UPPER| There are 4 screen                                                |
-| PROJECTION_MODE_DOME230| Normal display mode, there is only one screen                     |                        
-| PROJECTION_MODE_DOME_FRONT| There are two screen, it is used for VR glasses                   |
-| PROJECTION_MODE_DOME230_UPPER| There are 4 screen                                                |
-| PROJECTION_MODE_DOME_BALL_BOTTOM| Normal display mode, there is only one screen                     |                        
-| PROJECTION_MODE_DOME_BALL_FRONT| There are two screen, it is used for VR glasses                   |
-| PROJECTION_MODE_DOME_BALL_UPPER| There are 4 screen                                                |
-| PROJECTION_MODE_PLANE_FIT| Normal display mode, there is only one screen                     |                        
-| PROJECTION_MODE_PLANE_CROP| There are two screen, it is used for VR glasses                   |
-| PROJECTION_MODE_PLANE_FULL| There are 4 screen                                                |
-| PROJECTION_MODE_ASTEROID| Normal display mode, there is only one screen                     |                        
+| PROJECTION_MODE_SPHERE_BOTTOM| Dewarp video by one len and render to VR view with len direct to bottom|                                  
+| PROJECTION_MODE_SPHERE_FRONT | Dewarp video by one len and render to VR view with len direct to front|    
+| PROJECTION_MODE_SPHERE_UPPER | Dewarp video by one len and render to VR view with len direct to upper|    
+| PROJECTION_MODE_SPHERE_FULL_BOTTOM| Dewarp video by two lens and render to VR view with len direct to  bottom|                        
+| PROJECTION_MODE_SPHERE_FULL_FRONT| Dewarp video by two lens and render to VR view with len direct to  front|                        
+| PROJECTION_MODE_SPHERE_FULL_UPPER| Dewarp video by two lens and render to VR view with len direct to  upper|                        
+| PROJECTION_MODE_SPHERE_BALL_BOTTOM| Dewarp video and render to ball view with len direct to bottom|                                            
+| PROJECTION_MODE_SPHERE_BALL_FRONT| Dewarp video and render to ball view with len direct to front|    
+| PROJECTION_MODE_SPHERE_BALL_UPPER| Dewarp video and render to ball view with len direct to upper|    
+| PROJECTION_MODE_DOME230| Fisheyes video and render to VR view with len direct to bottom|                        
+| PROJECTION_MODE_DOME_FRONT|  Fisheyes video and render to VR view with len direct to front|  
+| PROJECTION_MODE_DOME230_UPPER|  Fisheyes video and render to VR view with len direct to upper|  
+| PROJECTION_MODE_DOME_BALL_BOTTOM| Fisheyes video and render to ball view with len direct to bottom|                         
+| PROJECTION_MODE_DOME_BALL_FRONT| Fisheyes video and render to ball view with len direct to front|  
+| PROJECTION_MODE_DOME_BALL_UPPER| Fisheyes video and render to ball view with len direct to upper|  
+| PROJECTION_MODE_PLANE_FIT| Display the original video                     |                        
+| PROJECTION_MODE_PLANE_CROP| Display the original video and crop to screen size                  |
+| PROJECTION_MODE_PLANE_FULL| Display the original video and fit to screen size                |                                    
+| PROJECTION_MODE_ASTEROID| Dewarp video and render to asteroid mode                     |                        
 
 **Example:**
 
@@ -401,5 +401,30 @@ public void switchProjectionMode(Activity activity, int mode);
             if (mVrView .getVRLibrary() != null) {
                 mVrView .getVRLibrary().switchProjectionMode(activity, MDVRLibrary.PROJECTION_MODE_ASTEROID);
             }
+  }
+```
+
+<a name="VRsettings-switchInteractiveMode"></a>
+## 4.3 - switchInteractiveMode
+Switch VR Interactive Mode
+
+``` java
+public void switchInteractiveMode(Activity activity, int mode);
+```
+
+|    mode|                            Description                                               |
+| ------------------------- | ----------------------------------------------------------------- |
+| INTERACTIVE_MODE_MOTION| Control VR view by G-Sensor                                          |                        
+| INTERACTIVE_MODE_TOUCH|  Control VR view by touch screen                                      |
+| INTERACTIVE_MODE_MOTION_WITH_TOUCH|  Control VR view by touch screen and G-sensor             |                       
+  
+**Example:**
+
+``` java
+@Override
+  if (mVrView != null) {
+    if (mVrView .getVRLibrary() != null) {
+        mVrView .getVRLibrary().switchInteractiveMode(activity, MDVRLibrary.INTERACTIVE_MODE_MOTION);
+    }
   }
 ```
