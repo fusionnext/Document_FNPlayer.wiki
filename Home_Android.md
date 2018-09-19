@@ -6,42 +6,10 @@
 <a name="Environment-API_KEY"></a>
 ## 1.1 - get fnplayerlib.jar
 Please put fnplayerlib.jar to the /libs
+
+
 ![](https://github.com/fusion-next/Document_FNPlayer/blob/master/WeChat%E6%88%AA%E5%9C%96_20180919125854.png)
-| meta-data |        Description         |
-| --------- | -------------------------- |
-| name      | com.fusionnext.sdk.API_KEY |
-| value     | 32 bytes                   |
 
-**Example:**
-
-``` xml
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.fusionnext.fncamera">
-
-    <application
-        android:name=".MyApplication"
-        android:icon="@drawable/ic_launcher"
-        android:label="@string/app_name">
-
-        <activity
-            android:name=".MainActivity"
-            android:label="@string/app_name">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <meta-data
-            android:name="com.fusionnext.sdk.API_KEY"
-            android:value="abcdefghijklmnopqrstuvwxyzabcdef" />
-    </application>
-</manifest>
-```
-
-<a name="Environment-init"></a>
 ## 1.2 - SDK Initialization
 Please set the Application ```android:name=``` in AndroidManifest.xml and initialize SDK in Application. Please refer to the example [Set up the API_KEY](#Environment-API_KEY)
 
