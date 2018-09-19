@@ -17,20 +17,10 @@ Please new FNVRVodeoView
 public FNVRVideoView(Context context, int rtspMode, String rtmpUrl)
 ```
 
-|    Param    |                          Description                           |
-| ----------- | -------------------------------------------------------------- |
-| application | set the Application ```android:name=``` in AndroidManifest.xml |
-
 **Example:**
 
 ``` java
-public class MyApplication extends Application {
-    @Override
-    public void onCreate() {
-        super.onCreate();
-        FNRemoteCamera.init(this);
-    }
-}
+FNVRVideoView vrView = new FNVRVideoView(context, rtspTransport != null && rtspTransport.equals("tcp") ? FNVRVideoView.RTSP_MODE_TCP : FNVRVideoView.RTSP_MODE_UDP, rtmpLink);
 ```
 
 <a name="FNRemoteCamera"></a>
