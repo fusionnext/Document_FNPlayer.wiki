@@ -6,7 +6,7 @@
 <a name="Environment-API_KEY"></a>
 ## 1.1 - get fnplayerlib.jar
 Please put fnplayerlib.jar to the /libs
-
+![](https://github.com/fusion-next/Document_FNPlayer/blob/master/WeChat%E6%88%AA%E5%9C%96_20180919125854.png)
 | meta-data |        Description         |
 | --------- | -------------------------- |
 | name      | com.fusionnext.sdk.API_KEY |
