@@ -126,7 +126,7 @@ Play the specific video
 public void play(String path);
 ```
 
-<a name="FNVRVideoView -play"></a>
+<a name="FNVRVideoView-play"></a>
 ## 2.4 - play
 Play the video
 ``` java
