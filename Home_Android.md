@@ -1,4 +1,4 @@
-# Android SDK Introduction
+# Android Player Introduction
 
 <a name="Environment"></a>
 ## 1. SDK Preparation
