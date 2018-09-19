@@ -19,7 +19,7 @@ public FNVRVideoView(Context context, int rtspMode);
 **Example:**
 
 ``` java
-FNVRVideoView vrView = new FNVRVideoView(context, 
+FNVRVideoView mVrView = new FNVRVideoView(context, 
 rtspTransport != null 
 && rtspTransport.equals("tcp") ? 
 FNVRVideoView.RTSP_MODE_TCP : FNVRVideoView.RTSP_MODE_UDP);
@@ -33,7 +33,7 @@ public FNVRVideoView(Context context, int rtspMode, String rtmpUrl)
 **Example:**
 
 ``` java
-FNVRVideoView vrView = new FNVRVideoView(context, 
+FNVRVideoView mVrView = new FNVRVideoView(context, 
 rtspTransport != null 
 && rtspTransport.equals("tcp") ? 
 FNVRVideoView.RTSP_MODE_TCP : FNVRVideoView.RTSP_MODE_UDP, 
@@ -48,7 +48,7 @@ public void setLiveDecoding(boolean liveDecoding);
 
 **Example:**
 ``` java
-vrView.setLiveDecoding(true);
+mVrView.setLiveDecoding(true);
 ```
 ### Hardware decoding Settings
 Default is false, it only be supported that the version is late than android version JELLY_BEAN.
@@ -59,7 +59,7 @@ public void enableHardwareDecoding(boolean enable);
 **Example:**
 ``` java
  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-                vrView.setHardwareDecoding(true);
+                mVrView.setHardwareDecoding(true);
  }
 ```
 <a name="FNVRVideoView "></a>
@@ -95,27 +95,27 @@ public void setSurfaceType(int surfaceType);
     public static final int SURFACE_4_3 = 5;
     public static final int SURFACE_ORIGINAL = 6;
 ```
-<a name="FNRemoteCamera-setRemoteCameraListener"></a>
-## 2.2 - setRemoteCameraListener
-Monitor the camera notification and the status return
+<a name="FNRemoteCamera-setOnFNVideoViewListener"></a>
+## 2.2 - setOnFNVideoViewListener
+Monitor the state of video view
 
 ``` java
 // Could call in any thread 
-public void setRemoteCameraListener(OnRemoteCameraListener listener);
+public void setOnFNVideoViewListener(OnFNVideoViewListener listener);
 ```
 
 |  Param   |                           Description                           |
 | -------- | --------------------------------------------------------------- |
-| listener | Instantiation [OnRemoteCameraListener](#OnRemoteCameraListener) |
+| listener | Instantiation [OnFNVideoViewListener](#OnFNVideoViewListener) |
 
 **Example:**
 
 ``` java
-OnRemoteCameraListener mRemoteCameraListener = new OnRemoteCameraListener() {
+OnFNVideoViewListener mFNVideoViewListener = new OnFNVideoViewListener() {
     // ...
 });
 // Could call in any thread 
-mRemoteCamera.setRemoteCameraListener(mRemoteCameraListener);
+mVrView.setOnFNVideoViewListener(mFNVideoViewListener);
 ```
 
 <a name="FNRemoteCamera-isCommandReady"></a>
