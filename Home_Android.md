@@ -78,7 +78,7 @@ FNVRVideoView handle the lifecycle of video view, play, pause, stop, destroy and
     public static final int STATE_PLAYBACK_COMPLETED = 5;
 ```
 
-<a name="FNRemoteCamera-setSurfaceType"></a>
+<a name="FNVRVideoView -setSurfaceType"></a>
 ## 2.1 - setSurfaceType
 Set size of video view 
 
@@ -95,7 +95,7 @@ public void setSurfaceType(int surfaceType);
     public static final int SURFACE_4_3 = 5;
     public static final int SURFACE_ORIGINAL = 6;
 ```
-<a name="FNRemoteCamera-setOnFNVideoViewListener"></a>
+<a name="FNVRVideoView -setOnFNVideoViewListener"></a>
 ## 2.2 - setOnFNVideoViewListener
 Monitor the state of video view
 
@@ -118,257 +118,52 @@ OnFNVideoViewListener mFNVideoViewListener = new OnFNVideoViewListener() {
 mVrView.setOnFNVideoViewListener(mFNVideoViewListener);
 ```
 
-<a name="FNRemoteCamera-isCommandReady"></a>
-## 2.3 - isCommandReady
-Check whether the command has been returned and could allow to send the next command
+<a name="FNVRVideoView -play(String path)"></a>
+## 2.3 - play(String path)
+Play the specific video 
 ``` java
 // Could call in any thread 
-public boolean isCommandReady();
+public void play(String path);
 ```
 
-<a name="FNRemoteCamera-connect"></a>
-## 2.4 - connect
-Connect to the camera and get the basic information of the camera, disconnect with the camera when camera is not in use.  Please refer to [disconnect](#FNRemoteCamera-disconnect)
+<a name="FNVRVideoView -play"></a>
+## 2.4 - play
+Play the video
 ``` java
-// Call in none main thread
-public HashMap<String, Object> connect(String ip, boolean isLiveMode);
-public HashMap<String, Object> connect(String ip, boolean isLiveMode, int timeout);
-public HashMap<String, Object> connect(String ip, byte[] secret, boolean isLiveMode);
-public HashMap<String, Object> connect(String ip, byte[] secret, boolean isLiveMode, int timeout);
+public void play();
+```
+<a name="FNVRVideoView -pause"></a>
+## 2.5 - pause
+Pause the video
+
+``` java
+// None main thread
+public void pause();
 ```
 
-|   Param    |                                    Description                                    |       Unit      |
-| ---------- | --------------------------------------------------------------------------------- | --------------- |
-| ip         | Camera ip                                                                         |                 |
-| secret     | Encrypt the connection information, default is null                               |                 |
-| isLiveMode | Whether to enable the LiveStreaming, the default is true                          |                 |
-| timeout    | set timeout value，default is [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | millisecond(ms) |
+<a name="FNVRVideoView -stop"></a>
+## 2.6 - stop
+Stop the video playing
+``` java
+// None main thread
+public void stop();
+```
 
-**return (HashMap<String, Object\>)**
+<a name="FNVRVideoView -seekTo"></a>
+## 2.7 - seekTo
+Seek video to specific position
 
-|                 Key (String)                | Value Type |                          Description                          |    Note    |
-| ------------------------------------------- | ---------- | ------------------------------------------------------------- | ---------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey)   | int        | [ErrorCode](#FNConstants-ErrorCode)                           |            |
-| platform                                    | String     | Camera platform                                               |            |
-| chip                                        | String     | Chip                                                          |            |
-| api_ver                                     | String     | API version                                                   |            |
-| fw_ver                                      | String     | FW version                                                    |            |
-| model                                       | String     | Model                                                         |            |
-| brand                                       | String     | Brand                                                         |            |
-| root_path                                   | String     | Root path                                                     | (Optional) |
-| sdk_ver                                     | String     | FNCamera SDK version                                          |            |
-| ...                                         | Object     | Other information                                             | (Optional) |
-| [KEY_SETTINGINFOS](#FNConstants-GeneralKey) | ArrayList  | [Default settings menu](#FNRemoteCamera-connect-SettingInfos) |            |
-
-<a name="FNRemoteCamera-connect-SettingInfos"></a>
-**Default settings menu (ArrayList<HashMap<String, Object\>\>)**
-
-|                     Key (String)                    | Value Type |                               Description                                |    Note    |
-| --------------------------------------------------- | ---------- | ------------------------------------------------------------------------ | ---------- |
-| [KEY_TYPE](#FNConstants-GeneralKey)                 | String     | Setting name                                                             |            |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)            | String     | Current setting value                                                    |            |
-| [KEY_OPTIONS](#FNConstants-GeneralKey)              | String     | Setting options [(Note2.4.1)](#FNRemoteCamera-connect-Note2.4.1)         |            |
-| [KEY_PERMISSION](#FNConstants-GeneralKey)           | String     | Setting permission [(Note2.4.2)](#FNRemoteCamera-connect-Note2.4.2)      | (Optional) |
-| [KEY_LIMIT_LENGTH](#FNConstants-GeneralKey)         | String     | Length limitation [(Note2.4.3)](#FNRemoteCamera-connect-Note2.4.3)       | (Optional) |
-| [KEY_LIMIT_CHARACTER](#FNConstants-GeneralKey)      | String     | Character limitation [(Note2.4.4)](#FNRemoteCamera-connect-Note2.4.4)    | (Optional) |
-| [KEY_ALLOW_EMPTY_PASSWORD](#FNConstants-GeneralKey) | Boolean    | allow password is empty [(Note2.4.5)](#FNRemoteCamera-connect-Note2.4.5) | (Optional) |
-
-<a name="FNRemoteCamera-connect-Note2.4.1"></a>
-**Note2.4.1:** &ensp; If there is more than one option, each option is separated by ";"; if there are multiple definitions, each definition is separated by "|"; if it is a date, the date format is "yyyy-MM-dd HH: mm: ss" . 
-<a name="FNRemoteCamera-connect-Note2.4.2"></a>
-**Note2.4.2:** &ensp;[VALUE_PERMISSION_SETTABLE](#FNConstants-GeneralValue)、[VALUE_PERMISSION_READONLY](#FNConstants-GeneralValue)、[VALUE_PERMISSION_WRITEONLY](#FNConstants-GeneralValue)、[VALUE_PERMISSION_MULTIPLE_SETTABLE](#FNConstants-GeneralValue)  
-<a name="FNRemoteCamera-connect-Note2.4.3"></a>
-**Note2.4.3:** &ensp;"8-32" means that this setting only allows to input a minimum of 8 characters and a maximum of 32 characters. "1-32 | 8-32" means that this setting has two parameters with the same rule.
-<a name="FNRemoteCamera-connect-Note2.4.4"></a>
-**Note2.4.4:** &ensp;"abc123" means that only allows to input "a", "b", "c", "1", "2", "3" in this setting. "abc123 | def456" means that this setting has two parameters with the same rule. 
-<a name="FNRemoteCamera-connect-Note2.4.5"></a>
-**Note2.4.5:** &ensp;true means follow the rule [Note2.4.3](#FNRemoteCamera-connect-Note2.4.3) and also allows to input empty string.
+``` java
+// None main thread
+public void seekTo(long milliSecond);
+```
 
 **Example:**
 
 ``` java
-// Any thread
-FNRemoteCamera mRemoteCamera = new FNRemoteCamera();
-// None main thread
-HashMap<String, Object> response = mRemoteCamera.connect("192.168.42.1", true);
-response:
-{
-    "errorCode": 0,
-    "platform": "ambarella",
-    "chip": "A12",
-    "api_ver": "3.0.0",
-    "fw_ver": "20180101",
-    "model": "ambarella",
-    "brand": "ambarella",
-    "root_path": "/tmp/DCIM/",
-    "sdk_ver": "v1.0.100",
-    "settinginfos":
-        [
-            {
-                "type": "video_audio",
-                "param": "on",
-                "options": "off;on;",
-                "permission": "settable"
-            },
-            {
-                "type": "camera_free",
-                "param": "1048576",
-                "options": "",
-                "permission": "readonly"
-            },
-            {
-                "type": "format",
-                "param": "",
-                "options": "",
-                "permission": "setonly"
-            },
-            {
-                "type": "wifi",
-                "param": "TestWiFi|00000000",
-                "options": "ssid|password",
-                "permission": "settable",
-                "limit_length": "1-32|8-32",
-                "limit_character": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ|1234567890",
-                "allow_empty_password": true
-            },
-            {
-                "type": "wifi_ssid",
-                "param": "TestWiFi",
-                "options": "",
-                "permission": "settable",
-                "limit_length": "1-32",
-                "limit_character": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-            },
-            {
-                "type": "wifi_password",
-                "param": "00000000",
-                "options": "",
-                "permission": "settable",
-                "limit_length": "8-32",
-                "limit_character": "1234567890",
-                "allow_empty_password": true
-            },
-            {
-                "type": "camera_clock",
-                "param": "2018-01-01 00:00:00",
-                "options": "yyyy-MM-dd HH:mm:ss",
-                "permission": "settable"
-            }
-        ]
-}
-```
-
-<a name="FNRemoteCamera-disconnect"></a>
-## 2.5 - disconnect
-Disconnected with camera
-
-``` java
-// None main thread
-public HashMap<String, Object> disconnect();
-public HashMap<String, Object> disconnect(int timeout);
-```
-
-|  Param  |                                    Description                                    |       Unit      |
-| ------- | --------------------------------------------------------------------------------- | --------------- |
-| timeout | set timeout value，default is [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | millisecond(ms) |
-
-**Return (HashMap<String, Object\>)**
-
-|                Key (String)               | Value Type |             Description             |
-| ----------------------------------------- | ---------- | ----------------------------------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
-
-**Example:**
-
-``` java
-// None main thread
-HashMap<String, Object> response = mRemoteCamera.disconnect();
-response:
-{
-    "errorCode": 0
-}
-```
-
-<a name="FNRemoteCamera-sendCommand"></a>
-## 2.6 - sendCommand
-Send customized commands. The SDK will return the original content if the command is sent successfully, 
-``` java
-// None main thread
-public HashMap<String, Object> sendCommand(String command);
-public HashMap<String, Object> sendCommand(String command, int timeout);
-```
-
-|  Param  |                                    Description                                    |       Unit      |
-| ------- | --------------------------------------------------------------------------------- | --------------- |
-| command | Customized commands                                                               |                 |
-| timeout | set timeout value, Default is [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | millisecond(ms) |
-
-**Return (HashMap<String, Object\>)**
-
-|                Key (String)               | Value Type |             Description             |    Note    |
-| ----------------------------------------- | ---------- | ----------------------------------- | ---------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |            |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | return the original content         | (Optional) |
-| ...                                       | Object     |                                     | (Optional) |
-
-**Example:**
-
-``` java
-// None main thread (Amba)
-HashMap<String, Object> response = mRemoteCamera.sendCommand("{\"msg_id\": 1, \"type\": \"app_status\"}");
-response:
-{
-    "errorCode": 0,
-    "rval": 0,
-    "msg_id": 1,
-    "type": "app_status",
-    "param": "record"
-}
-```
-
-``` java
-// None main thread (Novatek)
-HashMap<String, Object> response = mRemoteCamera.sendCommand("http://192.168.1.254/?custom=1&cmd=3012");
-response:
-{
-    "errorCode": 0,
-    "param": "<?xml version="1.0" encoding="UTF-8" ?>\n<Function>\n<Cmd>3012</Cmd>\n<Status>0</Status>\n<String>ECOSDEMO00010027</String>\n</Function>"
-}
-```
-
-<a name="FNRemoteCamera-getLivePath"></a>
-## 2.7 - getLivePath
-Get the default path of live streaming 
-
-### Attention
-- Streaming path may be different by the change of TYPE_MODE, TPYE_VIDEO_RESOLUTION and other settings parameters, it is recommended to obtain the latest stream path before playing the live video.
-``` java
-// None main thread
-public HashMap<String, Object> getLivePath();
-public HashMap<String, Object> getLivePath(int timeout);
-```
-
-|  Param  |                                    Description                                    |       Unit      |
-| ------- | --------------------------------------------------------------------------------- | --------------- |
-| timeout | set timeout value，default is [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | millisecond(ms) |
-
-**Return (HashMap<String, Object\>)**
-
-|                Key (String)               | Value Type |             Description             |
-| ----------------------------------------- | ---------- | ----------------------------------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | path of live streaming              |
-
-**Example:**
-
-``` java
-// None main thread
-HashMap<String, Object> response = mRemoteCamera.getLivePath();
-response:
-{
-    "errorCode": 0,
-    "param": "rtsp://192.168.42.1/live"
-}
+        if (mVrView != null) {
+            mVrView .seekTo(milliSecond);
+        }
 ```
 
 <a name="FNRemoteCamera-getLivePaths"></a>
