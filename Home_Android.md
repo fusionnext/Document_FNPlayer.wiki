@@ -62,7 +62,7 @@ public void enableHardwareDecoding(boolean enable);
                 mVrView.setHardwareDecoding(true);
  }
 ```
-<a name="FNVRVideoView "></a>
+<a name="FNVRVideoView"></a>
 ## 2. Player Control - FNVRVideoView
 FNVRVideoView handle the lifecycle of video view, play, pause, stop, destroy and etc. One FNVRVideoView object could control a player separately
 <a name="FNVRVideoView-GeneralConstants"></a>
@@ -78,7 +78,7 @@ FNVRVideoView handle the lifecycle of video view, play, pause, stop, destroy and
     public static final int STATE_PLAYBACK_COMPLETED = 5;
 ```
 
-<a name="FNVRVideoView -setSurfaceType"></a>
+<a name="FNVRVideoView-setSurfaceType"></a>
 ## 2.1 - setSurfaceType
 Set size of video view 
 
@@ -95,7 +95,7 @@ public void setSurfaceType(int surfaceType);
     public static final int SURFACE_4_3 = 5;
     public static final int SURFACE_ORIGINAL = 6;
 ```
-<a name="FNVRVideoView -setOnFN360PlayerListener"></a>
+<a name="FNVRVideoView-setOnFN360PlayerListener"></a>
 ## 2.2 - setOnFN360PlayerListener
 Monitor the state of video view
 
@@ -118,7 +118,7 @@ OnFN360PlayerListener mFN360PlayerListener = new OnFN360PlayerListener() {
 mVrView.setOnFN360PlayerListener(mFN360PlayerListener );
 ```
 
-<a name="FNVRVideoView -playWithPath"></a>
+<a name="FNVRVideoView-playWithPath"></a>
 ## 2.3 - play(String path)
 Play the specific video 
 ``` java
@@ -133,7 +133,7 @@ Play the video
 // Could call in any thread 
 public void play();
 ```
-<a name="FNVRVideoView -pause"></a>
+<a name="FNVRVideoView-pause"></a>
 ## 2.5 - pause
 Pause the video
 
@@ -142,7 +142,7 @@ Pause the video
 public void pause();
 ```
 
-<a name="FNVRVideoView -stop"></a>
+<a name="FNVRVideoView-stop"></a>
 ## 2.6 - stop
 Stop the video playing
 ``` java
@@ -150,7 +150,7 @@ Stop the video playing
 public void stop();
 ```
 
-<a name="FNVRVideoView -seekTo"></a>
+<a name="FNVRVideoView-seekTo"></a>
 ## 2.7 - seekTo
 Seek video to specific position
 
@@ -167,7 +167,7 @@ public void seekTo(long milliSecond);
         }
 ```
 
-<a name="FNVRVideoView -destroy"></a>
+<a name="FNVRVideoView-destroy"></a>
 ## 2.8 - destroy
 Destroy the video view 
 
@@ -188,7 +188,7 @@ public void destroy()
     }
 ```
 
-<a name="FNVRVideoView -getCurrentFrame"></a>
+<a name="FNVRVideoView-getCurrentFrame"></a>
 ## 2.9 - getCurrentFrame
 Get the current video frame
 
