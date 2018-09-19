@@ -13,7 +13,7 @@ Please put fnplayerlib.jar to the /libs
 ## 1.2 - FNVRVodeoView Initialization
 ### new FNVRVodeoView without url
 ``` java
-public FNVRVideoView(Context context, int rtspMode)
+public FNVRVideoView(Context context, int rtspMode);
 ```
 
 **Example:**
@@ -43,7 +43,7 @@ rtmpLink);
 ### Live Video Streaming Settings
 Default is false, there is no video buffering while you set this value to true.
 ``` java
-public void setLiveDecoding(boolean liveDecoding)
+public void setLiveDecoding(boolean liveDecoding);
 ```
 
 **Example:**
@@ -53,7 +53,7 @@ vrView.setLiveDecoding(true);
 ### Hardware decoding Settings
 Default is false, it only be supported that the version is late than android version JELLY_BEAN.
 ``` java
-public void enableHardwareDecoding(boolean enable)
+public void enableHardwareDecoding(boolean enable);
 ```
 
 **Example:**
@@ -78,18 +78,22 @@ FNVRVideoView handle the lifecycle of video view, play, pause, stop, destroy and
     public static final int STATE_PLAYBACK_COMPLETED = 5;
 ```
 
-<a name="FNRemoteCamera-setCustomTimeout"></a>
-## 2.1 - setCustomTimeout
-Set default timeout values to all APIs 
+<a name="FNRemoteCamera-setSurfaceType"></a>
+## 2.1 - setSurfaceType
+Set size of video view 
 
 ``` java
 // Could call in any thread 
-public void setCustomTimeout(int customTimeout);
+public void setSurfaceType(int surfaceType);
 ```
 
-|     Param     |   Description   |       Unit      |
-| ------------- | --------------- | --------------- |
-| customTimeout | default timeout | millisecond(ms) |
+ public static final int SURFACE_BEST_FIT = 0;
+    public static final int SURFACE_FILL = 1;
+    public static final int SURFACE_FIT_HORIZONTAL = 2;
+    public static final int SURFACE_FIT_VERTICAL = 3;
+    public static final int SURFACE_16_9 = 4;
+    public static final int SURFACE_4_3 = 5;
+    public static final int SURFACE_ORIGINAL = 6;
 
 <a name="FNRemoteCamera-setRemoteCameraListener"></a>
 ## 2.2 - setRemoteCameraListener
