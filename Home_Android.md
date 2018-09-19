@@ -95,27 +95,27 @@ public void setSurfaceType(int surfaceType);
     public static final int SURFACE_4_3 = 5;
     public static final int SURFACE_ORIGINAL = 6;
 ```
-<a name="FNVRVideoView -setOnFNVideoViewListener"></a>
-## 2.2 - setOnFNVideoViewListener
+<a name="FNVRVideoView -setOnFN360PlayerListener"></a>
+## 2.2 - setOnFN360PlayerListener
 Monitor the state of video view
 
 ``` java
 // Could call in any thread 
-public void setOnFNVideoViewListener(OnFNVideoViewListener listener);
+public void setOnFN360PlayerListener(OnFN360PlayerListener listener);
 ```
 
 |  Param   |                           Description                           |
 | -------- | --------------------------------------------------------------- |
-| listener | Instantiation [OnFNVideoViewListener](#OnFNVideoViewListener) |
+| listener | Instantiation [OnFN360PlayerListener](#OnFN360PlayerListener) |
 
 **Example:**
 
 ``` java
-OnFNVideoViewListener mFNVideoViewListener = new OnFNVideoViewListener() {
+OnFN360PlayerListener mFN360PlayerListener = new OnFN360PlayerListener() {
     // ...
 });
 // Could call in any thread 
-mVrView.setOnFNVideoViewListener(mFNVideoViewListener);
+mVrView.setOnFN360PlayerListener(mFN360PlayerListener );
 ```
 
 <a name="FNVRVideoView -play(String path)"></a>
@@ -217,95 +217,29 @@ public boolean getCurrentFrame(Bitmap snapshot);
         }
 ```
 
-<a name="OnRemoteCameraListener"></a>
-## 3. Camera control monitor - OnRemoteCameraListener
+<a name="OnFN360PlayerListener"></a>
+## 3. Video state monitor - OnFN360PlayerListener
 
-<a name="OnRemoteCameraListener-onNotification"></a>
+<a name="OnFN360PlayerListener-onPlaying"></a>
 ## 3.1 - onNotification
-Monitor various camera notifications, including undefined notifications
+Video state is playing
 
 ``` java
-void onNotification(int id, HashMap<String, Object> otherInfo);
+void onPlaying();
 ```
 
-|   Param   |                                 Description                                 |    Note    |
-| --------- | --------------------------------------------------------------------------- | ---------- |
-| id        | [NotificationID](#FNConstants-NotificationID)                               |            |
-| otherInfo | [Other custom parameters](#OnRemoteCameraListener-onNotification-OtherInfo) | (Optional) |
-
-<a name="OnRemoteCameraListener-onNotification-OtherInfo"></a>
-**Other custom parameters (<HashMap<String, Object\>)**
-
-|               Key (String)               | Value Type |                        Description                        |    Note    |
-| ---------------------------------------- | ---------- | --------------------------------------------------------- | ---------- |
-| [KEY_PARAMETER](#FNConstants-GeneralKey) | Object     | Notification information or original notification content | (Optional) |
-| ...                                      | Object     | Other notification information                            | (Optional) |
-
-**Example:**
+<a name="OnFN360PlayerListener-onTimeChange"></a>
+## 3.2 - onTimeChange
+Monitor the current position and dduration of video 
 
 ``` java
-// Ambarella
-@Override
-public void onNotification(int id, HashMap<String, Object> otherInfo) {
-    switch (id) {
-        case FNConstants.NOTIFICATION_UNDEFINED: {
-            otherInfo:
-            {
-                "msg_id": 7,
-                "type": "custom_notify",
-                "param": "/tmp/DCIM/MOV0001.mp4"
-            }
-        }
-        case FNConstants.NOTIFICATION_VF_STOP_WITH_ACTION_COMPLETE: {
-            // Waiting for player stop
-            mRemoteCamera.actionComplete(id);
-        }
-        case FNConstants.NOTIFICATION_STARTING_VIDEO_RECORD: {
-            //  notification of start video recording
-        }
-    }
-}
-```
-
-``` java
-// Novatek
-@Override
-public void onNotification(int id, HashMap<String, Object> otherInfo) {
-    switch (id) {
-        case FNConstants.NOTIFICATION_UNDEFINED: {
-            otherInfo:
-            {
-                "param": "<?xml version="1.0" encoding="UTF-8" ?>\n<Function>\n<Cmd>3012</Cmd>\n<Status>0</Status>\n<String>ECOSDEMO00010027</String>\n</Function>"
-            }
-        }
-        case FNConstants.NOTIFICATION_VF_STOP_WITH_ACTION_COMPLETE: {
-            // Waiting for player stop
-            mRemoteCamera.actionComplete(id);
-        }
-        case FNConstants.NOTIFICATION_STARTING_VIDEO_RECORD: {
-            //  notification of start video recording
-        }
-    }
-}
-```
-
-<a name="OnRemoteCameraListener-onFileTransfer"></a>
-## 3.2 - onFileTransfer
-Notifications of File downloading and uploading status 
-
-``` java
-void onFileTransfer(Object userInfo, File destFile, String srcPath, long sizeNow, long sizeAll, HashMap<String, String> fileInfo, FNDataTransferStatus status);
+void onTimeChange(long time, long length);
 ```
 
 |  Param   |                                            Description                                             |    Note    |
 | -------- | -------------------------------------------------------------------------------------------------- | ---------- |
-| userInfo | userInfo by [downloadFile](#FNRemoteCamera-downloadFile)、[uploadFile](#FNRemoteCamera-uploadFile) |            |
-| destFile | Target file in local                                                                               |            |
-| srcPath  | Remoted source path                                                                                |            |
-| sizeNow  | Transferred size                                                                                   |            |
-| sizeAll  | Total transfer siz, -1 means unknown size                                                          |            |
-| fileInfo | [Other file parameters](#OnRemoteCameraListener-onFileTransfer-FileInfo)                           | (Optional) |
-| status   | [FNDataTransferStatus](#FNDataTransferStatus)                                                      |            |
+| time | userInfo by [downloadFile](#FNRemoteCamera-downloadFile)、[uploadFile](#FNRemoteCamera-uploadFile) |            |
+| length | Target file in local                                                                                                                                |            |
 
 <a name="OnRemoteCameraListener-onFileTransfer-FileInfo"></a>
 **Other file parameters (<HashMap<String, String\>)**
