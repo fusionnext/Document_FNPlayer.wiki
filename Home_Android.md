@@ -238,8 +238,8 @@ void onTimeChange(long time, long length);
 
 |  Param   |                                            Description                                             |    Note    |
 | -------- | -------------------------------------------------------------------------------------------------- | ---------- |
-| time | userInfo by [downloadFile](#FNRemoteCamera-downloadFile)、[uploadFile](#FNRemoteCamera-uploadFile) |            |
-| length | Target file in local                                                                                                                                |            |
+| time | the current position of video |            |
+| length | the duration of video                                                                                                                               |            |
 
 <a name="OnRemoteCameraListener-onFileTransfer-FileInfo"></a>
 **Other file parameters (<HashMap<String, String\>)**
