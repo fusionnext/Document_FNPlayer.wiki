@@ -39,7 +39,29 @@ rtspTransport != null
 FNVRVideoView.RTSP_MODE_TCP : FNVRVideoView.RTSP_MODE_UDP, 
 rtmpLink);
 ```
+## 1.3 - FNVRVodeoView Settings
+### Live Video Streaming Settings
+Default is false, there is no video buffering while you set this value to true.
+``` java
+public void setLiveDecoding(boolean liveDecoding)
+```
 
+**Example:**
+``` java
+vrView.setLiveDecoding(true);
+```
+### Hardware decoding Settings
+Default is false, it only be supported that the version is late than android version JELLY_BEAN.
+``` java
+public void enableHardwareDecoding(boolean enable)
+```
+
+**Example:**
+``` java
+ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+                vrView.setHardwareDecoding(true);
+ }
+```
 <a name="FNRemoteCamera"></a>
 ## 2. Camera Control - FNRemoteCamera
 FNRemoteCamera handle the control of camera connection, disconnection, settings and etc. One FNRemoteCamera object could control a camera separately
