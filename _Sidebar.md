@@ -9,7 +9,7 @@
 [2. Player Control - FNRemoteCamera](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android#FNVRVideoView )  
 &emsp;[2.1 - setSurfaceType](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android#FNRemoteCamera-setSurfaceType)  
 &emsp;[2.2 - setOnFN360PlayerListener](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android#FNRemoteCamera-setOnFN360PlayerListener)  
-&emsp;[2.3 - play(String path)](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android#FNVRVideoView-play(String path))  
+&emsp;[2.3 - play(String path](https://github.com/fusionnext/Document_FNPlayer/wiki/Home_Android#FNVRVideoView-play(String path))  
 &emsp;[2.4 - play](https://github.com/fusion-next/Document_FNPlayer/wiki/FNVRVideoView-play)  
 &emsp;[2.5 - pause](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android#FNVRVideoView-pause)  
 &emsp;[2.6 - stop](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android#FNVRVideoView-stop)  
