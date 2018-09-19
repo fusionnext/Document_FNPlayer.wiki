@@ -1,11 +1,11 @@
 # Android Player Introduction
 
 <a name="Environment"></a>
-## 1. SDK Preparation
+## 1. Player Preparation
 
 <a name="Environment-API_KEY"></a>
-## 1.1 - Set up the API_KEY
-Please add the API_KEY in AndroidManifest.xml, the API_KEY is mappinng to specific packageName
+## 1.1 - get fnplayerlib.jar
+Please put fnplayerlib.jar to the /libs
 
 | meta-data |        Description         |
 | --------- | -------------------------- |
