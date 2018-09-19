@@ -10,11 +10,11 @@ Please put fnplayerlib.jar to the /libs
 
 ![](https://github.com/fusion-next/Document_FNPlayer/blob/master/WeChat%E6%88%AA%E5%9C%96_20180919125854.png)
 
-## 1.2 - SDK Initialization
-Please set the Application ```android:name=``` in AndroidManifest.xml and initialize SDK in Application. Please refer to the example [Set up the API_KEY](#Environment-API_KEY)
+## 1.2 - FNVRVodeoView Initialization
+Please new FNVRVodeoView
 
 ``` java
-public static void init(Application application);
+public FNVRVideoView(Context context, int rtspMode, String rtmpUrl)
 ```
 
 |    Param    |                          Description                           |
