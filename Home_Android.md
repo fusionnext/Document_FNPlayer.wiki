@@ -222,15 +222,24 @@ public boolean getCurrentFrame(Bitmap snapshot);
 
 <a name="OnFN360PlayerListener-onPlaying"></a>
 ## 3.1 - onNotification
-Video state is playing
+Video player is in playing state
 
 ``` java
 void onPlaying();
 ```
 
+**Example:**
+
+``` java
+@Override
+public void onPlaying() {
+ // Video is playing, refresh UI to playing state
+}
+```
+
 <a name="OnFN360PlayerListener-onTimeChange"></a>
 ## 3.2 - onTimeChange
-Monitor the current position and dduration of video 
+Monitor the current position and duration of video 
 
 ``` java
 void onTimeChange(long time, long length);
@@ -241,147 +250,88 @@ void onTimeChange(long time, long length);
 | time | the current position of video |            |
 | length | the duration of video                                                                                                                               |            |
 
-<a name="OnRemoteCameraListener-onFileTransfer-FileInfo"></a>
-**Other file parameters (<HashMap<String, String\>)**
-
-|                    Key (String)                    | Value Type |                                   Description                                   |  Unit |    Note    |
-| -------------------------------------------------- | ---------- | ------------------------------------------------------------------------------- | ----- | ---------- |
-| [VALUE_FILE_RESOLUTION](#FNConstants-GeneralValue) | String     | Video resolution                                                                |       | (Optional) |
-| [VALUE_FILE_DURATION](#FNConstants-GeneralValue)   | String     | Video duration                                                                  | 秒(s) | (Optional) |
-| [VALUE_FILE_FPS](#FNConstants-GeneralValue)        | String     | Video fps                                                                       |       | (Optional) |
-| [VALUE_FILE_PERMISSION](#FNConstants-GeneralValue) | String     | File permission [(Note3.2.1)](#OnRemoteCameraListener-onFileTransfer-Note3.2.1) |       | (Optional) |
-| ...                                                | String     | Other file information                                                          |       | (Optional) |
-
-<a name="OnRemoteCameraListener-onFileTransfer-Note3.2.1"></a>
-**Note3.2.1:** &ensp;[VALUE_PERMISSION_READONLY](#FNConstants-GeneralValue)
-
 **Example:**
 
 ``` java
-@Override
-public void onFileTransfer(Object userInfo, File destFile, String srcPath, long sizeNow, long sizeAll, HashMap<String, String> fileInfo, FNDataTransferStatus status) {
-    switch (status) {
-        case DOWNLOADED: {
-            fileInfo:
-            {
-                "resolution": "1920x1080",
-                "duration": "30",
-                "fps": "30",
-                "permission": "readonly"
-            }
-        }
-        case DOWNLOADING: {
-            // File is downloading
-            int progress = (int) (sizeNow * 100 / sizeAll);
-        }
-        case DOWNLOAD_STOP: {
-            // Download file is stopped
-        }
-        case DOWNLOAD_FAIL: {
-            // Download file is fail
+  @Override
+    public void onTimeChange(long time, long length) {
+        int iLength = (int) (length / 1000);
+        int iTime = (int) (time / 1000);
+        sb.setMax(iLength);
+        sb.setProgress(iTime);
+        txtTime.setText(formatDuration(iTime));
+        txtLength.setText(formatDuration(iLength));
+        if (onPlayerListener != null) {
+            onPlayerListener.onTimeChange(time, length);
         }
     }
-}
 ```
 
-<a name="OnRemoteCameraListener-onThumbTransfer"></a>
-## 3.3 - onThumbTransfer
-Notifications of thumbnails downloading
+<a name="OnFN360PlayerListener-onPause"></a>
+## 3.3 - onPause
+Video player is in pause state.
 
 ``` java
-void onThumbTransfer(Object userInfo, File destFile, String srcPath, long sizeNow, long sizeAll, HashMap<String, String> fileInfo, boolean isIdr, FNDataTransferStatus status);
-```
-
-|  Param   |                                  Description                                   |    Note    |
-| -------- | ------------------------------------------------------------------------------ | ---------- |
-| userInfo | userInfo set by [downloadThumb](#FNRemoteCamera-downloadThumb)                 |            |
-| destFile | Target file in local                                                           |            |
-| srcPath  | Remoted source path                                                            |            |
-| sizeNow  | Transferred size                                                               |            |
-| sizeAll  | Total transfer size, -1 means unknown size                                     |            |
-| fileInfo | [Other file parameters](#OnRemoteCameraListener-onThumbTransfer-FileInfo)      | (Optional) |
-| isIdr    | is idr frame? [(Note3.3.1)](#OnRemoteCameraListener-onThumbTransfer-Note3.3.1) |            |
-| status   | [FNDataTransferStatus](#FNDataTransferStatus)                                  |            |
-
-<a name="OnRemoteCameraListener-onThumbTransfer-Note3.3.1"></a>
-**Note3.3.1:** &ensp; It needs to be convert if it is idr frame.
-
-<a name="OnRemoteCameraListener-onThumbTransfer-FileInfo"></a>
-**Other file parameters (<HashMap<String, String\>)**
-
-|                    Key (String)                    | Value Type |                                   Description                                    |  Unit |    Note    |
-| -------------------------------------------------- | ---------- | -------------------------------------------------------------------------------- | ----- | ---------- |
-| [VALUE_FILE_RESOLUTION](#FNConstants-GeneralValue) | String     | Video resolution                                                                 |       | (Optional) |
-| [VALUE_FILE_DURATION](#FNConstants-GeneralValue)   | String     | Video duration                                                                   | 秒(s) | (Optional) |
-| [VALUE_FILE_FPS](#FNConstants-GeneralValue)        | String     | Video fps                                                                        |       | (Optional) |
-| [VALUE_FILE_PERMISSION](#FNConstants-GeneralValue) | String     | File permission [(Note3.3.2)](#OnRemoteCameraListener-onThumbTransfer-Note3.3.2) |       | (Optional) |
-| ...                                                | String     | Other file information                                                           |       | (Optional) |
-
-<a name="OnRemoteCameraListener-onThumbTransfer-Note3.3.2"></a>
-**Note3.3.2:** &ensp;[VALUE_PERMISSION_READONLY](#FNConstants-GeneralValue)
-
-**Example:**
-
-``` java
-@Override
-public void onThumbTransfer(Object userInfo, File destFile, String srcPath, long sizeNow, long sizeAll, HashMap<String, String> fileInfo, boolean isIdr, FNDataTransferStatus status) {
-    switch (status) {
-        case DOWNLOADED: {
-            fileInfo:
-            {
-                "resolution": "1920x1080",
-                "duration": "30",
-                "fps": "30",
-                "permission": "readonly"
-            }
-            if (isIdr) {
-                // need to be converted
-            }
-        }
-        case DOWNLOAD_FAIL: {
-            // Download file is fail
-        }
-    }
-}
-```
-
-<a name="OnRemoteCameraListener-onCameraUnstableAndReconnectSuccess"></a>
-## 3.4 - onCameraUnstableAndReconnectSuccess
-Connection is instable, SDK auto reconnects/disconnects successfully
-
-### Attention
-- All transmissions will be stopped because there are a complete disconnection and the connection.
-
-``` java
-void onCameraUnstableAndReconnectSuccess();
+ void onPause();
 ```
 
 **Example:**
 
 ``` java
 @Override
-public void onCameraUnstableAndReconnectSuccess() {
-    // Camera connection is unstable, refresh UI All transfers have stopped after reconnecting successfully
+public void onPause() {
+ // Video is paused, refresh UI to pause state
 }
 ```
 
-<a name="OnRemoteCameraListener-onDisconnected"></a>
-## 3.5 - onDisconnected
-The connection is not stable, the SDK has been disconnected
-
-### Attention
-- Because the SDK has been disconnected, you must reconnect it, please refer to [connect] (# FNRemoteCamera-connect)
+<a name="OnFN360PlayerListener-onStop"></a>
+## 3.4 - onStop
+Video player is in stop state.
 
 ``` java
-void onDisconnected();
+void onStop();
 ```
 
 **Example:**
 
 ``` java
 @Override
-public void onDisconnected() {
-    // Camera connection is unstable, refresh UI All transfers have stopped
+public void onStop() {
+ // Video is stopped, refresh UI to stop state
+}
+```
+
+<a name="OnFN360PlayerListener-onCompletion"></a>
+## 3.5 - onCompletion
+Video is finished
+
+``` java
+void onCompletion();
+```
+
+**Example:**
+
+``` java
+@Override
+public void onCompletion() {
+ // Video is finished, refresh UI to completion state
+}
+```
+
+<a name="OnFN360PlayerListener-onError"></a>
+## 3.6 - onError
+There is an error for video player
+
+``` java
+void onError();
+```
+
+**Example:**
+
+``` java
+@Override
+public void onError() {
+ // Video is error, refresh UI to error state
 }
 ```
 
