@@ -86,15 +86,15 @@ Set size of video view
 // Could call in any thread 
 public void setSurfaceType(int surfaceType);
 ```
-
- public static final int SURFACE_BEST_FIT = 0;
+``` java
+    public static final int SURFACE_BEST_FIT = 0;
     public static final int SURFACE_FILL = 1;
     public static final int SURFACE_FIT_HORIZONTAL = 2;
     public static final int SURFACE_FIT_VERTICAL = 3;
     public static final int SURFACE_16_9 = 4;
     public static final int SURFACE_4_3 = 5;
     public static final int SURFACE_ORIGINAL = 6;
-
+```
 <a name="FNRemoteCamera-setRemoteCameraListener"></a>
 ## 2.2 - setRemoteCameraListener
 Monitor the camera notification and the status return
