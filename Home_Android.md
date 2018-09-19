@@ -65,7 +65,7 @@ public void enableHardwareDecoding(boolean enable);
 <a name="FNVRVideoView"></a>
 ## 2. Player Control - FNVRVideoView
 FNVRVideoView handle the lifecycle of video view, play, pause, stop, destroy and etc. One FNVRVideoView object could control a player separately
-<a name="FNVRVideoView-GeneralConstants"></a>
+
 ### Video state parameters
 
 ``` java
@@ -163,7 +163,7 @@ public void seekTo(long milliSecond);
 
 ``` java
         if (mVrView != null) {
-            mVrView .seekTo(milliSecond);
+            mVrView.seekTo(milliSecond);
         }
 ```
 
