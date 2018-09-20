@@ -211,3 +211,38 @@ extern NSString *_Nonnull const FNPlayerPlaybackDidFinishReasonUserInfoKey;
 ``` java
 [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(onPrepared) name:FNPlayerPlayerPreparedNotification object:nil];
 ```
+
+## 5. Download thumbnail - FNPMediaInfoManager
+## 5.1 - Download Thumb
+Set top YES to download first.
+``` java
+- (void)downloadTumbInfo:(id) userInfo FromPath:(NSString*) filePath toPath:(NSString*) destPath atTop:(BOOL) top;
+```
+## 5.2 - Stop Download
+Set nil to clean all,
+``` java
+- (void)stopDownloadThumbFromPath:(NSString*) filePath;
+```
+## 5.3 - State
+Set delegate to get download state.
+``` java
+@property (nonatomic, weak) id<FNPMediaInfoManagerDelegate> delegate;
+- (void) onThumbGet:(id)userInfo
+           destPath:(NSString *)destPath
+            srcPath:(NSString *)srcPath
+            sizeNow:(long long)sizeNow
+            sizeAll:(long long)sizeAll
+           fileInfo:(NSDictionary *)fileInfo
+              isIdr:(BOOL)isIdr
+             status:(FNPDataTransferStatus)status;
+typedef enum {
+    FNP_DOWNLOADING = 0,
+    FNP_DOWNLOADED = 1,
+    FNP_DOWNLOAD_STOP = 2,
+    FNP_DOWNLOAD_CANNOT_STOP = 3,
+    FNP_DOWNLOAD_FILE_CREATE_FAIL = 4,
+    FNP_DOWNLOAD_SOURCE_NOT_FOUND = 5,
+    FNP_DOWNLOAD_NOT_SUPPORT = 6,
+    FNP_DOWNLOAD_FAIL = 7
+} FNPDataTransferStatus;
+```
