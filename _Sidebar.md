@@ -1,5 +1,4 @@
 # [Home](https://github.com/fusion-next/Document_FNPlayer/wiki)
-
 ## [Android Player Introduction](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android)
 
 [1. Player Preparation](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android#Environment)  
@@ -50,3 +49,5 @@
 &emsp;[4.1 - switchDisplayMode](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android_VR#VRsettings-switchDisplayMode)  
 &emsp;[4.2 - switchProjectionMode](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android_VR#VRsettings-switchProjectionMode)  
 &emsp;[4.3 - switchInteractiveMode](https://github.com/fusion-next/Document_FNPlayer/wiki/Home_Android_VR#VRsettings-switchInteractiveMode)  
+
+## [iOS Player Introduction](https://github.com/fusion-next/Document_FNPlayer/wiki/HOME_iOS)
