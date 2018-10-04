@@ -193,6 +193,20 @@ Switch VR interactive mode.
 | FN360ModeInteractiveTouch|  Control VR view by touch screen                                      |
 | FN360ModeInteractiveMotionWithTouch|  Control VR view by touch screen and G-sensor             | 
 
+## 3.4 - dragDistanceX: distanceY:
+Control vr player display area.
+x > 0 for pan gesture direction right, y > 0 for pan gesture down.
+x < 0 for pan gesture direction left, y < 0 for pan gesture up.
+
+``` java
+- (void) dragDistanceX:(float)distanceX distanceY:(float)distanceY;
+```
+
+Example:
+``` java
+[_player dragDistanceX:10 distanceY:100];
+```
+
 ## 4. Video state monitor - Notification
 
 ``` java
