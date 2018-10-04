@@ -195,8 +195,8 @@ Switch VR interactive mode.
 
 ## 3.4 - dragDistanceX: distanceY:
 Control vr player display area.
-x > 0 for pan gesture direction right, y > 0 for pan gesture down.
-x < 0 for pan gesture direction left, y < 0 for pan gesture up.
+distanceX > 0 for pan gesture direction right, distanceY > 0 for pan gesture down.
+distanceX < 0 for pan gesture direction left, distanceY < 0 for pan gesture up.
 
 ``` java
 - (void) dragDistanceX:(float)distanceX distanceY:(float)distanceY;
@@ -204,7 +204,7 @@ x < 0 for pan gesture direction left, y < 0 for pan gesture up.
 
 Example:
 ``` java
-[_player dragDistanceX:10 distanceY:100];
+[_player dragDistanceX:10 distanceY:-10];
 ```
 
 ## 4. Video state monitor - Notification
