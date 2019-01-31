@@ -155,9 +155,9 @@ Switch VR projection mode.
 ```
 |    FN360ModeProjection|                            Description                            |
 | ------------------------- | ----------------------------------------------------------------- |
-| MDModeProjectionSphereDownUpsideDown| (Winplus mode)Dewarp video by one len and render to VR view with len direct to upper|                                  
-| MDModeProjectionSphereFrontUpsideDown| (Winplus mode)Dewarp video by one len and render to VR view with len direct to front |                                  
-| MDModeProjectionSphereUpsideDown| (Winplus mode)Dewarp video by one len and render to VR view with len direct to bottom |                                  
+| FN360ModeProjectionSphereDownUpsideDown| (Winplus mode)Dewarp video by one len and render to VR view with len direct to upper|                                  
+| FN360ModeProjectionSphereFrontUpsideDown| (Winplus mode)Dewarp video by one len and render to VR view with len direct to front |                                  
+| FN360ModeProjectionSphereUpsideDown| (Winplus mode)Dewarp video by one len and render to VR view with len direct to bottom |                                  
 | FN360ModeProjectionSphereDown| Dewarp video by one len and render to VR view with len direct to bottom|                                  
 | FN360ModeProjectionSphereFront | Dewarp video by one len and render to VR view with len direct to front|    
 | FN360ModeProjectionSphere | Dewarp video by one len and render to VR view with len direct to upper|    
