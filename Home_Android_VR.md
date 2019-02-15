@@ -395,8 +395,8 @@ public void switchProjectionMode(Activity activity, int mode);
 | PROJECTION_MODE_SPHERE_UPPER_UPSIDEDOWN| (Winplus mode)Dewarp video by one len and render to VR view with len direct to upper                  |
 | PROJECTION_MODE_SPHERE_BOTTOM_UPSIDEDOWN| (Winplus mode)Dewarp video by one len and render to VR view with len direct to bottom                |                                    
 | PROJECTION_MODE_SPHERE_FRONT_UPSIDEDOWN| (Winplus mode)Dewarp video by one len and render to VR view with len direct to front                |
-**Example:**
 
+**Example:**
 ``` java
 @Override
   if (mVrView != null) {
