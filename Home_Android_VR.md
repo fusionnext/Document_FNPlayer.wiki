@@ -392,7 +392,9 @@ public void switchProjectionMode(Activity activity, int mode);
 | PROJECTION_MODE_PLANE_CROP| Display the original video and crop to screen size                  |
 | PROJECTION_MODE_PLANE_FULL| Display the original video and fit to screen size                |                                    
 | PROJECTION_MODE_ASTEROID| Dewarp video and render to asteroid mode                     |                        
-
+| PROJECTION_MODE_SPHERE_UPPER_UPSIDEDOWN| (Winplus mode)Dewarp video by one len and render to VR view with len direct to upper                  |
+| PROJECTION_MODE_SPHERE_BOTTOM_UPSIDEDOWN| (Winplus mode)Dewarp video by one len and render to VR view with len direct to bottom                |                                    
+| PROJECTION_MODE_SPHERE_FRONT_UPSIDEDOWN| (Winplus mode)Dewarp video by one len and render to VR view with len direct to front                |
 **Example:**
 
 ``` java
