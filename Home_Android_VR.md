@@ -70,7 +70,7 @@ public void setTcpVideoDropFrameWithBlackView(boolean enable);
 
 **Example:**
 ``` java
-mVideoView.setTcpVideoDropFrameWithBlackView(true);
+mVrView.setTcpVideoDropFrameWithBlackView(true);
 ```
 
 ### TCP Black view parameters Settings
@@ -84,7 +84,7 @@ checkVideoFpsInterval //How often check the VFPS
 ```
 **Example:**
 ``` java
-mVideoView.setTcpDropFrameParameters(0, 3, 500);  //Check the VFPS every 500ms and there is no frame 3 times in 1500ms, it will display the black view.
+mVrView.setTcpDropFrameParameters(0, 3, 500);  //Check the VFPS every 500ms and there is no frame 3 times in 1500ms, it will display the black view.
 ```
 <a name="FNVRVideoView"></a>
 ## 2. Player Control - FNVRVideoView
