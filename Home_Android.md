@@ -58,9 +58,11 @@ mVideoView.setTcpVideoDropFrameWithBlackView(true);
 ```
 
 ### TCP Black view parameters Settings
-minimumVfps--the minimum limitation of VFPS
-lowVfpsMaxCount--Hom many times that VFPS is under minimum limitation of VFPS continuously
-checkVideoFpsInterval--How often check the VFPS
+``` java
+minimumVfps //the minimum limitation of VFPS
+lowVfpsMaxCount //Hom many times that VFPS is under minimum limitation of VFPS continuously
+checkVideoFpsInterval //How often check the VFPS
+```
 ``` java
 public void setTcpDropFrameParameters(int minimumVfps, int lowVfpsMaxCount, int checkVideoFpsInterval);
 ```
