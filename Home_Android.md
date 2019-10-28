@@ -45,6 +45,28 @@ public void setHardwareDecoding(boolean hwDecoding);
                 mVideoView.setHardwareDecoding(true);
  }
 ```
+
+### TCP Black view enable Settings
+Default is false, display black view when the Video FPS is under the limitation of minimum VFPS
+``` java
+public void setTcpVideoDropFrameWithBlackView(boolean enable);
+```
+
+**Example:**
+``` java
+mVideoView.setTcpVideoDropFrameWithBlackView(true);
+```
+
+### TCP Black view parameters Settings
+Default is false, display black view when the Video FPS is under the limitation of minimum VFPS
+``` java
+public void setTcpDropFrameParameters(int minimumVfps, int lowVfpsMaxCount, int checkVideoFpsInterval);
+```
+
+**Example:**
+``` java
+mVideoView.setTcpDropFrameParameters(0, 3, 500);  //Check the VFPS every 500ms and there is no frame 3 times in 1500ms, it will display the black view.
+```
 <a name="FNVideoView "></a>
 ## 2. Player Control - FNVideoView 
 FNVideoView handle the lifecycle of video view, play, pause, stop, destroy and etc. One FNVideoView object could control a player separately
@@ -304,5 +326,20 @@ void onError(FNVideoView fnVideoView);
 @Override
 public void onError(FNVideoView fnVideoView) {
  // Video is error, refresh UI to error state
+}
+```
+<a name="OnFNVideoViewListener-onError"></a>
+## 3.7 - onBlackView
+Video FPS is under the minimum VFPS limitation and display the black view
+``` java
+void onBlackView(FNVideoView fnVideoView, boolean isBlackView, float vfps);
+```
+
+**Example:**
+
+``` java
+@Override
+public void onBlackView(FNVideoView fnVideoView, boolean isBlackView, float vfps) {
+ // Video FPS is under the minimum VFPS limitation and display the black view.
 }
 ```
