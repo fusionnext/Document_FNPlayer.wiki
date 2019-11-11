@@ -153,6 +153,11 @@ true = drop start, false = drop end.
 @property (copy) void (^ _Nullable dropFramesObserver)(BOOL);
 
 example:
+
+playerOption.minimumVFPS = 10
+playerOption.checkStatusInterval = 1 
+playerOption.lowVFPSMaxCount = 3
+//Check the VFPS every second. If VFPS lower than 10 three times continuously, trigger dropFramesObserver.
 player.dropFramesObserver = ^(Bool drop) {
     if (drop) {
         //black
