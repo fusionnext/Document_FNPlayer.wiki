@@ -33,6 +33,13 @@ FNPlayerOption set nil for normal player
 @property (nonatomic) BOOL liveViewAutuShutDown;          //  default YES
 @property (nonatomic) BOOL tcpTransport;                  //  default NO
 
+/// Default 0. If vfps less than or equal to minimumVFPS, will trigger lowVFPSMaxCount.
+@property(nonatomic) float minimumVFPS;
+/// Default 0, value <=0 means don't check.
+@property(nonatomic) NSTimeInterval checkStatusInterval;
+/// Default 0, value <=0 means don't check. If reached lowVFPSMaxCount, will trigger drop frames.
+@property(nonatomic) int lowVFPSMaxCount;
+
 + (instancetype) defaultOption;
 + (instancetype) defaultVROption;
 //  Only vrSupport different
@@ -130,6 +137,29 @@ Duration info in metaData.(second)
 
 ``` java
 - (CMTime) duration;
+```
+
+## 2.16 - vfps
+Video output frames per second.
+
+``` java
+- (float)vfps;
+```
+
+## 2.17 - dropFramesObserver
+true = drop start, false = drop end.
+
+``` java
+@property (copy) void (^ _Nullable dropFramesObserver)(BOOL);
+
+example:
+player.dropFramesObserver = ^(Bool drop) {
+    if (drop) {
+        //black
+    } else {
+        //normal
+    }
+};
 ```
 
 ## 3. VR Player Control - FNPlayerController
