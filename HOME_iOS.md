@@ -158,7 +158,7 @@ playerOption.minimumVFPS = 10
 playerOption.checkStatusInterval = 1 
 playerOption.lowVFPSMaxCount = 3
 //Check the VFPS every second. If VFPS lower than 10 three times continuously, trigger dropFramesObserver.
-player.dropFramesObserver = ^(Bool drop) {
+player.dropFramesObserver = ^(BOOL drop) {
     if (drop) {
         //black
     } else {
